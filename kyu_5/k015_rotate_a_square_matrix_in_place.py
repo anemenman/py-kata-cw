@@ -25,6 +25,7 @@ This problem is very googleable so I suggest trying it out without looking for h
 """
 
 
+# in-plасе
 def rotate_in_place(matrix):
     n = len(matrix)
 
@@ -36,6 +37,13 @@ def rotate_in_place(matrix):
             matrix[n - 1 - i][n - 1 - j] = matrix[j][n - 1 - i]
             matrix[j][n - 1 - i] = temp
 
+    return matrix
+
+
+# Not in-plасе
+def rotate_in_place_v2(matrix):
+    for r, row in enumerate(zip(*matrix)):
+        matrix[r] = list(reversed(row))
     return matrix
 
 
@@ -59,3 +67,16 @@ assert rotate_in_place(matrix0) == rmatrix0
 assert rotate_in_place(matrix1) == rmatrix1
 assert rotate_in_place(matrix2) == rmatrix2
 assert rotate_in_place(matrix3) == rmatrix3
+
+matrix0 = []
+matrix1 = [[1]]
+matrix2 = [[1, 2],
+           [3, 4]]
+matrix3 = [[1, 2, 3],
+           [4, 5, 6],
+           [7, 8, 9]]
+
+assert rotate_in_place_v2(matrix0) == rmatrix0
+assert rotate_in_place_v2(matrix1) == rmatrix1
+assert rotate_in_place_v2(matrix2) == rmatrix2
+assert rotate_in_place_v2(matrix3) == rmatrix3
