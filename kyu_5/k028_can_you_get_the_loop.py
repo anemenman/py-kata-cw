@@ -44,10 +44,10 @@ class Node:
         return head
 
 
-def loop_size(node):
+def loop_size(inode):
     # find the meeting point inside the loop
-    slow = node
-    fast = node
+    slow = inode
+    fast = inode
 
     while True:
         slow = slow.next
